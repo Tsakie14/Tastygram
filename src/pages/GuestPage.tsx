@@ -7,7 +7,7 @@ import './GuestPage.css';
 
 interface GuestPageProps {
   darkMode?: boolean;
-  setUser?: React.Dispatch<React.SetStateAction<User | null>>; // <-- added
+  setUser?: React.Dispatch<React.SetStateAction<User | null>>; // optional override
 }
 
 const GuestPage: React.FC<GuestPageProps> = ({ darkMode = false, setUser }) => {
@@ -17,10 +17,13 @@ const GuestPage: React.FC<GuestPageProps> = ({ darkMode = false, setUser }) => {
   const handleGuestContinue = () => {
     // Prefer prop if provided, otherwise fallback to context
     const updateUser = setUser || context.setUser;
+
     updateUser({
       id: 'guest',
       username: 'Guest',
+      password: '', // ✅ added to satisfy User type
     });
+
     navigate('/recipes');
   };
 

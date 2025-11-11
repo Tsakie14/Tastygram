@@ -1,162 +1,177 @@
-// src/components/LoginForm.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRecipeContext } from '../context/RecipeContext';
-import { User } from '../types';
-
+import { User } from '../types/types';
+ 
 interface LoginFormProps {
   darkMode?: boolean;
-  setUser?: React.Dispatch<React.SetStateAction<User | null>>; // Optional App-level state
+  setUser?: React.Dispatch<React.SetStateAction<User | null>>;
 }
-
+ 
 const LoginForm: React.FC<LoginFormProps> = ({ darkMode = false, setUser }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const { user, login, logout, setUser: contextSetUser } = useRecipeContext();
-
-  // Already logged in
+  const { user, logout, setUser: contextSetUser } = useRecipeContext();
+ 
+  // Check if a user is already logged in (from localStorage)
+  useEffect(() => {
+    const storedUser = localStorage.getItem('currentUser');
+    if (storedUser) {
+      const parsedUser: User = JSON.parse(storedUser);
+      (setUser || contextSetUser)?.(parsedUser);
+    }
+  }, []);
+ 
   if (user) {
     return (
       <div
         style={{
           ...styles.loggedInContainer,
-          backgroundColor: darkMode ? '#1f2937' : '#fff',
-          color: darkMode ? '#fff' : '#333',
+          backgroundColor: darkMode ? '#1f2937' : '#fefefe',
+          color: darkMode ? '#fff' : '#000',
         }}
       >
-        <p style={styles.welcomeText}>Welcome, {user.username}!</p>
-        <button onClick={logout} style={styles.logoutButton}>
+        <p style={styles.welcomeText}>Welcome back, {user.username}!</p>
+        <button
+          onClick={() => {
+            logout();
+            localStorage.removeItem('currentUser');
+          }}
+          style={styles.logoutButton}
+        >
           Logout
         </button>
       </div>
     );
   }
-
+ 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedUsername = username.trim();
     const trimmedPassword = password.trim();
-
+ 
     if (!trimmedUsername || !trimmedPassword) {
       alert('Please enter both username and password.');
       return;
     }
-
-    const success = login(trimmedUsername, trimmedPassword);
-    if (!success) {
-      alert('Invalid username or password');
+ 
+    // Load users from localStorage
+    const savedUsers: User[] = JSON.parse(localStorage.getItem('users') || '[]');
+ 
+    // Find user
+    const existingUser = savedUsers.find(
+      (u) => u.username === trimmedUsername && u.password === trimmedPassword
+    );
+ 
+    if (!existingUser) {
+      alert('Invalid username or password.');
       return;
     }
-
-    const updateUser = setUser || contextSetUser;
-    updateUser({ id: trimmedUsername, username: trimmedUsername });
-
+ 
+    // Save current logged-in user
+    localStorage.setItem('currentUser', JSON.stringify(existingUser));
+ 
+    (setUser || contextSetUser)?.(existingUser);
+ 
+    alert(`Welcome back, ${existingUser.username}!`);
+ 
     setUsername('');
     setPassword('');
   };
-
+ 
   return (
-    <div style={styles.wrapper}>
-      <form
-        onSubmit={handleSubmit}
+    <form
+      onSubmit={handleSubmit}
+      style={{
+        ...styles.form,
+        backgroundColor: darkMode ? '#1f2937' : '#fff',
+        color: darkMode ? '#fff' : '#000',
+      }}
+    >
+      <h2 style={styles.heading}>Login</h2>
+      <input
+        type="text"
+        placeholder="Username"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+        required
         style={{
-          ...styles.card,
-          background: darkMode
-            ? 'linear-gradient(145deg, #2d3748, #1f2937)'
-            : 'linear-gradient(145deg, #fefefe, #e0e0e0)',
-          color: darkMode ? '#fff' : '#333',
+          ...styles.input,
+          border: '1px solid ' + (darkMode ? '#555' : '#ccc'),
+          backgroundColor: darkMode ? '#374151' : '#fff',
+          color: darkMode ? '#fff' : '#000',
         }}
-      >
-        <h2 style={styles.heading}>Login</h2>
-        <input
-          type="text"
-          placeholder="Enter username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          style={{
-            ...styles.input,
-            backgroundColor: darkMode ? '#374151' : '#fff',
-            color: darkMode ? '#fff' : '#000',
-          }}
-        />
-        <input
-          type="password"
-          placeholder="Enter password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={{
-            ...styles.input,
-            backgroundColor: darkMode ? '#374151' : '#fff',
-            color: darkMode ? '#fff' : '#000',
-          }}
-        />
-        <button type="submit" style={styles.button}>
-          Login
-        </button>
-      </form>
-    </div>
+      />
+      <input
+        type="password"
+        placeholder="Password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+        style={{
+          ...styles.input,
+          border: '1px solid ' + (darkMode ? '#555' : '#ccc'),
+          backgroundColor: darkMode ? '#374151' : '#fff',
+          color: darkMode ? '#fff' : '#000',
+        }}
+      />
+      <button type="submit" style={styles.button}>
+        Login
+      </button>
+    </form>
   );
 };
-
+ 
 const styles: { [key: string]: React.CSSProperties } = {
-  wrapper: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    minHeight: '80vh',
-  },
-  card: {
-    width: '350px',
-    padding: '2rem',
-    borderRadius: '20px',
-    boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
+  form: {
+    maxWidth: '320px',
+    margin: '4rem auto',
     display: 'flex',
     flexDirection: 'column',
     gap: '1rem',
-    transition: 'transform 0.3s, box-shadow 0.3s',
-  },
-  heading: {
     textAlign: 'center',
-    fontSize: '1.8rem',
-    marginBottom: '1rem',
-    fontWeight: 'bold',
+    padding: '2rem',
+    borderRadius: '12px',
+    boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
+    transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+    cursor: 'default',
   },
+  heading: { fontSize: '1.8rem', marginBottom: '1rem' },
   input: {
     padding: '12px',
     fontSize: '1rem',
-    borderRadius: '10px',
-    border: '1px solid #ccc',
+    borderRadius: '6px',
     outline: 'none',
-    transition: 'all 0.3s',
   },
   button: {
     padding: '12px',
     fontSize: '1.1rem',
-    fontWeight: 'bold',
-    background: '#FF6B6B',
-    color: '#fff',
+    borderRadius: '6px',
     border: 'none',
-    borderRadius: '10px',
     cursor: 'pointer',
-    transition: 'all 0.3s',
+    backgroundColor: '#007BFF',
+    color: '#fff',
+    transition: 'background-color 0.3s ease, transform 0.2s ease',
   },
   loggedInContainer: {
-    maxWidth: '350px',
-    margin: '5rem auto',
+    maxWidth: '320px',
+    margin: '4rem auto',
     padding: '2rem',
     textAlign: 'center',
-    borderRadius: '20px',
-    boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
+    borderRadius: '12px',
+    boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
   },
-  welcomeText: { fontSize: '1.2rem', marginBottom: '1rem' },
+  welcomeText: { fontSize: '1.3rem', marginBottom: '1rem' },
   logoutButton: {
-    padding: '12px',
+    padding: '10px',
     fontSize: '1rem',
     backgroundColor: '#FF4D4D',
     color: 'white',
     border: 'none',
-    borderRadius: '10px',
+    borderRadius: '6px',
     cursor: 'pointer',
   },
 };
-
+ 
 export default LoginForm;
+ 
+ 

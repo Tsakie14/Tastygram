@@ -1,0 +1,65 @@
+src/components/LoginForm.ts(20,9): error TS1005: '>' expected.
+src/components/LoginForm.ts(20,14): error TS1005: ')' expected.
+src/components/LoginForm.ts(20,16): error TS1136: Property assignment expected.
+src/components/LoginForm.ts(21,11): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(22,26): error TS1005: ';' expected.
+src/components/LoginForm.ts(23,16): error TS1005: ';' expected.
+src/components/LoginForm.ts(24,9): error TS1109: Expression expected.
+src/components/LoginForm.ts(24,10): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(25,7): error TS1109: Expression expected.
+src/components/LoginForm.ts(26,12): error TS1005: '>' expected.
+src/components/LoginForm.ts(26,17): error TS1005: ';' expected.
+src/components/LoginForm.ts(26,38): error TS1109: Expression expected.
+src/components/LoginForm.ts(26,53): error TS1005: ',' expected.
+src/components/LoginForm.ts(26,65): error TS1161: Unterminated regular expression literal.
+src/components/LoginForm.ts(27,17): error TS1005: ';' expected.
+src/components/LoginForm.ts(27,34): error TS1005: ';' expected.
+src/components/LoginForm.ts(27,47): error TS1005: ',' expected.
+src/components/LoginForm.ts(29,10): error TS1161: Unterminated regular expression literal.
+src/components/LoginForm.ts(30,8): error TS1161: Unterminated regular expression literal.
+src/components/LoginForm.ts(31,5): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(32,3): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(58,10): error TS1005: '>' expected.
+src/components/LoginForm.ts(58,15): error TS1005: ')' expected.
+src/components/LoginForm.ts(58,23): error TS1005: ',' expected.
+src/components/LoginForm.ts(60,9): error TS1005: '>' expected.
+src/components/LoginForm.ts(60,17): error TS1005: ';' expected.
+src/components/LoginForm.ts(61,16): error TS1136: Property assignment expected.
+src/components/LoginForm.ts(62,11): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(63,21): error TS1005: ';' expected.
+src/components/LoginForm.ts(66,16): error TS1005: ';' expected.
+src/components/LoginForm.ts(67,9): error TS1109: Expression expected.
+src/components/LoginForm.ts(67,10): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(68,7): error TS1109: Expression expected.
+src/components/LoginForm.ts(69,13): error TS1005: '>' expected.
+src/components/LoginForm.ts(69,18): error TS1005: ';' expected.
+src/components/LoginForm.ts(69,35): error TS1109: Expression expected.
+src/components/LoginForm.ts(69,42): error TS1161: Unterminated regular expression literal.
+src/components/LoginForm.ts(74,21): error TS1136: Property assignment expected.
+src/components/LoginForm.ts(74,25): error TS1005: ';' expected.
+src/components/LoginForm.ts(74,55): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(75,18): error TS1136: Property assignment expected.
+src/components/LoginForm.ts(76,13): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(77,28): error TS1005: ';' expected.
+src/components/LoginForm.ts(78,18): error TS1005: ';' expected.
+src/components/LoginForm.ts(79,11): error TS1109: Expression expected.
+src/components/LoginForm.ts(79,12): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(80,9): error TS1161: Unterminated regular expression literal.
+src/components/LoginForm.ts(85,21): error TS1136: Property assignment expected.
+src/components/LoginForm.ts(85,25): error TS1005: ';' expected.
+src/components/LoginForm.ts(85,55): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(86,18): error TS1136: Property assignment expected.
+src/components/LoginForm.ts(87,13): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(88,28): error TS1005: ';' expected.
+src/components/LoginForm.ts(89,18): error TS1005: ';' expected.
+src/components/LoginForm.ts(90,11): error TS1109: Expression expected.
+src/components/LoginForm.ts(90,12): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(91,9): error TS1161: Unterminated regular expression literal.
+src/components/LoginForm.ts(92,17): error TS1005: ';' expected.
+src/components/LoginForm.ts(92,31): error TS1005: ';' expected.
+src/components/LoginForm.ts(92,44): error TS1005: ',' expected.
+src/components/LoginForm.ts(94,10): error TS1161: Unterminated regular expression literal.
+src/components/LoginForm.ts(95,8): error TS1161: Unterminated regular expression literal.
+src/components/LoginForm.ts(96,6): error TS1161: Unterminated regular expression literal.
+src/components/LoginForm.ts(97,3): error TS1128: Declaration or statement expected.
+src/components/LoginForm.ts(98,1): error TS1128: Declaration or statement expected.

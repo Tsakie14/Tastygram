@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { useRecipeContext } from '../context/RecipeContext';
-import { Recipe } from '../types';
+import { Recipe } from '../types/types'; // ✅ correct import path
 import { v4 as uuidv4 } from 'uuid';
 
 const categories = ['Italian', 'Indian', 'Chinese', 'Mexican', 'American', 'Other'];
 
-const UploadRecipeForm = () => {
+const UploadRecipeForm: React.FC = () => {
   const { addRecipe, user } = useRecipeContext();
 
   const [title, setTitle] = useState('');
@@ -17,6 +17,7 @@ const UploadRecipeForm = () => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
+  // ✅ Handle image upload and preview
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
@@ -24,10 +25,11 @@ const UploadRecipeForm = () => {
 
       const reader = new FileReader();
       reader.onload = () => setImagePreview(reader.result as string);
-      reader.readAsDataURL(file); // convert to Base64 for preview and storage
+      reader.readAsDataURL(file); // convert image to Base64 for preview/storage
     }
   };
 
+  // ✅ Handle form submission
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -36,6 +38,7 @@ const UploadRecipeForm = () => {
       return;
     }
 
+    // ✅ Convert ingredients and steps into arrays
     const newRecipe: Recipe = {
       id: uuidv4(),
       title: title.trim(),
@@ -46,13 +49,16 @@ const UploadRecipeForm = () => {
         .split(',')
         .map((ing) => ing.trim())
         .filter((ing) => ing.length > 0),
-      steps: steps.trim(),
-      imageUrl: imagePreview || '', // store the Base64 image
+      steps: steps
+        .split('\n')
+        .map((step) => step.trim())
+        .filter((step) => step.length > 0),
+      imageUrl: imagePreview || '',
     };
 
     addRecipe(newRecipe);
 
-    // Reset form
+    // ✅ Reset form fields
     setTitle('');
     setDescription('');
     setCategory(categories[0]);
@@ -72,31 +78,62 @@ const UploadRecipeForm = () => {
 
       <label>
         Title:<br />
-        <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} required style={styles.input} />
+        <input
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
+          style={styles.input}
+        />
       </label>
 
       <label>
         Description:<br />
-        <textarea value={description} onChange={(e) => setDescription(e.target.value)} required rows={2} style={styles.textarea} />
+        <textarea
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          required
+          rows={2}
+          style={styles.textarea}
+        />
       </label>
 
       <label>
         Category:<br />
-        <select value={category} onChange={(e) => setCategory(e.target.value)} style={styles.select}>
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          style={styles.select}
+        >
           {categories.map((cat) => (
-            <option key={cat} value={cat}>{cat}</option>
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
           ))}
         </select>
       </label>
 
       <label>
         Ingredients (comma separated):<br />
-        <textarea value={ingredients} onChange={(e) => setIngredients(e.target.value)} required rows={3} style={styles.textarea} />
+        <textarea
+          value={ingredients}
+          onChange={(e) => setIngredients(e.target.value)}
+          required
+          rows={3}
+          style={styles.textarea}
+        />
       </label>
 
       <label>
-        Steps:<br />
-        <textarea value={steps} onChange={(e) => setSteps(e.target.value)} required rows={4} style={styles.textarea} />
+        Steps (one per line):<br />
+        <textarea
+          value={steps}
+          onChange={(e) => setSteps(e.target.value)}
+          required
+          rows={4}
+          placeholder="Step 1\nStep 2\nStep 3..."
+          style={styles.textarea}
+        />
       </label>
 
       <label>
@@ -106,21 +143,47 @@ const UploadRecipeForm = () => {
 
       {imagePreview && (
         <div style={{ margin: '0.5rem 0' }}>
-          <img src={imagePreview} alt="Preview" style={{ maxWidth: '100%', borderRadius: 8 }} />
+          <img
+            src={imagePreview}
+            alt="Preview"
+            style={{ maxWidth: '100%', borderRadius: 8 }}
+          />
         </div>
       )}
 
-      <button type="submit" style={styles.button}>Add Recipe</button>
+      <button type="submit" style={styles.button}>
+        Add Recipe
+      </button>
     </form>
   );
 };
 
+// ✅ Basic styles
 const styles: { [key: string]: React.CSSProperties } = {
-  form: { maxWidth: '500px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1rem' },
+  form: {
+    maxWidth: '500px',
+    margin: '0 auto',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '1rem',
+  },
   input: { width: '100%', padding: '8px', fontSize: '1rem' },
   select: { width: '100%', padding: '8px', fontSize: '1rem' },
-  textarea: { width: '100%', padding: '8px', fontSize: '1rem', resize: 'vertical' },
-  button: { padding: '10px', fontSize: '1.1rem', backgroundColor: '#4CAF50', color: 'white', border: 'none', cursor: 'pointer', borderRadius: '4px' },
+  textarea: {
+    width: '100%',
+    padding: '8px',
+    fontSize: '1rem',
+    resize: 'vertical',
+  },
+  button: {
+    padding: '10px',
+    fontSize: '1.1rem',
+    backgroundColor: '#4CAF50',
+    color: 'white',
+    border: 'none',
+    cursor: 'pointer',
+    borderRadius: '4px',
+  },
 };
 
 export default UploadRecipeForm;

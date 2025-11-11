@@ -1,27 +1,37 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    /* Core language options */
+    "target": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+
+    /* Module and resolution settings */
+    "module": "ESNext",
+    "moduleResolution": "Node",
+
+    /* React and JSX support */
+    "jsx": "react-jsx",
+
+    /* TypeScript compatibility */
     "allowJs": true,
-    "skipLibCheck": true,
+    "checkJs": false,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+
+    /* Type safety and error handling */
     "strict": true,
+    "noImplicitAny": false,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
-    "module": "esnext",
-    "moduleResolution": "node",
-    "resolveJsonModule": true,
+
+    /* Build behavior */
     "isolatedModules": true,
-    "noEmit": true,
-    "jsx": "react-jsx",
-    "types": []  // Add this line - empty to exclude all "extra" types
+    "skipLibCheck": true,
+    "noEmit": false,                  // ✅ must be false for Webpack builds
+    "outDir": "./dist"
   },
-  "include": [
-    "src"
-  ]
+
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }
+

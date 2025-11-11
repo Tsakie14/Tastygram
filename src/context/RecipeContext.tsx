@@ -1,19 +1,19 @@
 // src/context/RecipeContext.tsx
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Recipe, User } from '../types';
+import { Recipe, User } from '../types/types'; // ✅ use your actual path
 import { v4 as uuidv4 } from 'uuid';
 
 interface RecipeContextType {
   user: User | null;
-  setUser: React.Dispatch<React.SetStateAction<User | null>>; // <-- added
-  login: (username: string, password: string) => boolean;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   signup: (username: string, password: string) => void;
+  login: (username: string, password: string) => boolean;
   logout: () => void;
   recipes: Recipe[];
   addRecipe: (recipe: Recipe) => void;
 }
 
-// Extend User type locally to include password for demo purposes
+// ✅ Extend User to include password internally (not exposed)
 interface UserWithPassword extends User {
   password: string;
 }
@@ -23,31 +23,9 @@ const RecipeContext = createContext<RecipeContextType | undefined>(undefined);
 export const RecipeProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [registeredUsers, setRegisteredUsers] = useState<UserWithPassword[]>([]);
+  const [recipes, setRecipes] = useState<Recipe[]>([]);
 
-  const [recipes, setRecipes] = useState<Recipe[]>([
-    {
-      id: 'r1',
-      title: 'Spaghetti Bolognese',
-      description: 'Classic Italian pasta with rich meat sauce',
-      category: 'Italian',
-      author: 'Chef John',
-      ingredients: ['Pasta', 'Beef', 'Tomato Sauce'],
-      steps: 'Cook pasta. Prepare sauce. Mix together.',
-      imageUrl: 'https://source.unsplash.com/featured/?pasta',
-    },
-    {
-      id: 'r2',
-      title: 'Chicken Curry',
-      description: 'Spicy and creamy Indian chicken curry',
-      category: 'Indian',
-      author: 'Chef Anjali',
-      ingredients: ['Chicken', 'Curry spices', 'Coconut milk'],
-      steps: 'Cook chicken. Add spices and coconut milk. Simmer.',
-      imageUrl: 'https://source.unsplash.com/featured/?curry',
-    },
-  ]);
-
-  // Signup new user
+  // ✅ Signup
   const signup = (username: string, password: string) => {
     const existing = registeredUsers.find((u) => u.username === username);
     if (existing) {
@@ -60,32 +38,40 @@ export const RecipeProvider = ({ children }: { children: ReactNode }) => {
       username,
       password,
     };
+
     setRegisteredUsers((prev) => [...prev, newUser]);
     setUser(newUser);
+    localStorage.setItem('currentUser', JSON.stringify(newUser));
   };
 
-  // Login existing user
+  // ✅ Login
   const login = (username: string, password: string) => {
     const existingUser = registeredUsers.find(
       (u) => u.username === username && u.password === password
     );
     if (existingUser) {
       setUser(existingUser);
+      localStorage.setItem('currentUser', JSON.stringify(existingUser));
       return true;
     }
+    alert('Invalid username or password');
     return false;
   };
 
-  // Logout user
+  // ✅ Logout
   const logout = () => {
     setUser(null);
+    localStorage.removeItem('currentUser');
   };
 
-  // Add a recipe and associate with current user
+  // ✅ Add Recipe
   const addRecipe = (recipe: Recipe) => {
-    if (!user) return; // only logged-in users can upload
+    if (!user) {
+      alert('Please log in to add a recipe');
+      return;
+    }
 
-    const newRecipe: Recipe = {
+    const newRecipe = {
       ...recipe,
       id: uuidv4(),
       author: user.username,
@@ -96,14 +82,22 @@ export const RecipeProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <RecipeContext.Provider
-      value={{ user, setUser, login, signup, logout, recipes, addRecipe }}
+      value={{
+        user,
+        setUser,
+        signup,
+        login,
+        logout,
+        recipes,
+        addRecipe,
+      }}
     >
       {children}
     </RecipeContext.Provider>
   );
 };
 
-// Custom hook for consuming context
+// ✅ Custom Hook
 export const useRecipeContext = () => {
   const context = useContext(RecipeContext);
   if (!context) {

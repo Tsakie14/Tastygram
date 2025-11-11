@@ -24,18 +24,19 @@ const UploadPage: React.FC<UploadPageProps> = ({ user, darkMode = false, onRecip
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Load recipe for editing
+  // ✅ Load recipe data if editing
   useEffect(() => {
     const state = location.state as { recipe?: Recipe };
     if (state?.recipe) {
       const r = state.recipe;
-      setEditingId(r.id || null); // Use `id` instead of `_id`
+      setEditingId(r.id ? String(r.id) : null);
       setTitle(r.title || '');
       setDescription(r.description || '');
       setCategory(r.category || '');
       setImagePreview(r.imageUrl || null);
-      setIngredients(r.ingredients?.join(', ') || '');
-      setSteps(r.steps || '');
+      setIngredients(Array.isArray(r.ingredients) ? r.ingredients.join(', ') : r.ingredients || '');
+      // If steps is an array, join with newlines; else keep as-is
+      setSteps(Array.isArray(r.steps) ? r.steps.join('\n') : r.steps || '');
     }
   }, [location.state]);
 
@@ -49,16 +50,24 @@ const UploadPage: React.FC<UploadPageProps> = ({ user, darkMode = false, onRecip
     reader.readAsDataURL(file);
   };
 
+  // ✅ Handle submit
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return alert('You must be logged in to submit a recipe.');
 
+    // Convert ingredients and steps into arrays
     const recipeData = {
       title,
       description,
       category,
-      ingredients: ingredients.split(',').map(i => i.trim()),
-      steps,
+      ingredients: ingredients
+        .split(',')
+        .map(i => i.trim())
+        .filter(i => i !== ''),
+      steps: steps
+        .split('\n')
+        .map(step => step.trim())
+        .filter(step => step !== ''),
       author: user.username,
       imageUrl: imagePreview || '',
     };
@@ -80,12 +89,10 @@ const UploadPage: React.FC<UploadPageProps> = ({ user, darkMode = false, onRecip
       const savedRecipe: Recipe = await res.json();
 
       alert(`Recipe ${editingId ? 'updated' : 'submitted'} successfully!`);
-
       if (onRecipeSaved) onRecipeSaved(savedRecipe);
-
       navigate('/my-recipes');
     } catch (err) {
-      console.error(err);
+      console.error('Error saving recipe:', err);
       alert('An error occurred while saving the recipe.');
     }
   };
@@ -147,9 +154,9 @@ const UploadPage: React.FC<UploadPageProps> = ({ user, darkMode = false, onRecip
           required
         />
 
-        <label>Steps</label>
+        <label>Steps (each on a new line)</label>
         <textarea
-          placeholder="Explain the recipe steps"
+          placeholder={`1. Preheat oven to 180°C\n2. Mix flour and sugar\n3. Bake for 20 mins`}
           value={steps}
           onChange={(e) => setSteps(e.target.value)}
           required

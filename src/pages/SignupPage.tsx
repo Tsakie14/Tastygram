@@ -1,4 +1,3 @@
-// src/components/SignupForm.tsx
 import React, { useState } from 'react';
 import { useRecipeContext } from '../context/RecipeContext';
 import { User } from '../types';
@@ -13,7 +12,7 @@ const SignupForm: React.FC<SignupFormProps> = ({ darkMode = false, setUser }) =>
   const [password, setPassword] = useState('');
   const { signup, user, logout, setUser: contextSetUser } = useRecipeContext();
 
-  // Already logged in
+  // If already logged in
   if (user) {
     return (
       <div
@@ -43,7 +42,13 @@ const SignupForm: React.FC<SignupFormProps> = ({ darkMode = false, setUser }) =>
 
     signup(trimmedUsername, trimmedPassword);
 
-    const newUser: User = { id: trimmedUsername, username: trimmedUsername };
+    // ✅ FIXED: include `password` field to satisfy User interface
+    const newUser: User = { 
+      id: trimmedUsername, 
+      username: trimmedUsername, 
+      password: trimmedPassword 
+    };
+
     (setUser || contextSetUser)?.(newUser);
 
     setUsername('');
